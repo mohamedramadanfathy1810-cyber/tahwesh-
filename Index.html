@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حوشها</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f6;--card:#fff;--ink:#0b2e24;--mut:#587268;--deep:#042f2a;--em:#10b981;--line:#dbe8e2;--bad:#c2410c;--t1:#e4f7ee;--t2:#e5effd;--t3:#efe8fd;--t4:#fdf3da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#061713;--card:#0e2a23;--ink:#e5f5ee;--mut:#93b3a6;--line:#1e463a;--bad:#fb923c;--t1:#12382c;--t2:#142f45;--t3:#2a2450;--t4:#3a2f14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#061713;--card:#0e2a23;--ink:#e5f5ee;--mut:#93b3a6;--line:#1e463a;--bad:#fb923c;--t1:#12382c;--t2:#142f45;--t3:#2a2450;--t4:#3a2f14}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 Alexandria,Tahoma,sans-serif}
+button,input,select{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;min-width:0;width:100%}
+button{cursor:pointer}.go{background:linear-gradient(90deg,#047857,var(--em));color:#fff;border:0;font-weight:600}
+#land{background:var(--deep);color:#fff;min-height:100%}#land>div{max-width:620px;margin:auto;padding:40px 18px;text-align:center}
+#land h1{font-size:30px;line-height:1.5;color:#4ade80}#land .go{max-width:240px;padding:12px}
+.pig{font-size:52px;line-height:1.2}
+#app{display:flex;flex-direction:column}#app[hidden],#land[hidden]{display:none}
+aside{background:var(--deep);color:#fff;padding:12px;text-align:center}aside b{font-size:22px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+nav button{background:none;color:#fff;border:0;padding:8px 2px;font-size:13px}nav button.on{background:#059669}
+@media(min-width:760px){#app{flex-direction:row;align-items:flex-start}aside{width:190px;min-height:600px;align-self:stretch}nav{grid-template-columns:1fr}}
+main{flex:1;min-width:0;width:100%;max-width:820px;margin:auto;padding:12px}
+section{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}h2{font-size:16px;margin:0 0 8px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-bottom:12px}
+.stat{border-radius:16px;padding:12px}.stat b{display:block;font-size:19px}
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,#064e3b,#059669);color:#fff}
+.ring,.donut{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span,.donut span{width:76px;height:76px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;font-weight:800}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;text-align:center;font-size:11px}
+.cols>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.cols p{display:flex;gap:3px;justify-content:center;align-items:flex-end;flex:1;margin:0}.cols i{width:40%;max-width:28px;background:var(--em);border-radius:6px 6px 0 0}.cols i.o{background:#94a3b8}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row>*{min-width:0;overflow-wrap:anywhere}.row button{width:auto;white-space:nowrap}.row input{width:100px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--em)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}form .go,.wide{grid-column:1/-1}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}.cats label{border:2px solid var(--line);border-radius:12px;text-align:center;padding:8px 2px;cursor:pointer;overflow-wrap:anywhere}
+.cats input{position:absolute;opacity:0;width:1px}.cats label:has(:checked){border-color:var(--em);background:var(--t1)}.cats label:has(:focus-visible){outline:2px solid var(--em)}
+small{color:var(--mut)}.bad{color:var(--bad);font-weight:600}.hero small,aside small{color:#bfe8d8}
+@media print{aside,form,button{display:none!important}}
+</style>
+</head>
+<body>
+<div id="land"><div><b>حوشها</b><h1>سيطر على مصروف بيتك…<br>وابدأ تحوش بذكاء.</h1><p>منصة عربية لإدارة ميزانية منزلك، مع تقارير وتنبيهات مفيدة.</p><button class="go" data-open="1">🚀 ابدأ مجاناً</button>
+<div class="g" style="margin-top:28px"><p>⚡<br>واجهة بسيطة</p><p>📈<br>تقارير ورسوم بيانية</p><p>🔔<br>تنبيهات عند تجاوز الميزانية</p><p>🎯<br>خطة توفير لأهدافك</p></div></div></div>
+<div id="app" hidden>
+<aside><b>حوشها</b><br><small>HAWESHA</small><nav id="nav"></nav></aside>
+<main>
+      <section id="storage-note" style="font-size:12px;padding:10px 12px;background:var(--t2);margin-bottom:10px">
+        💾 بياناتك بتتحفظ تلقائيًا على نفس الجهاز والمتصفح كل ما تضيف أو تعدّل حاجة. وللاحتفاظ بنسخة تنقلها لجهاز تاني، استخدم النسخة الاحتياطية.
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" id="backup" style="width:auto">⬇ نسخة احتياطية</button>
+          <button type="button" id="restore-btn" style="width:auto">⬆ استعادة نسخة</button>
+          <input type="file" id="restore-file" accept="application/json,.json" hidden>
+        </div>
+      </section>
+      <input type="month" id="month" aria-label="الشهر" style="margin-bottom:12px"><section id="auth" hidden><h2>حسابك</h2><form id="af"><input id="em" class="wide" type="email" placeholder="الإيميل" required><input id="pw" class="wide" type="password" placeholder="الباسورد (6 حروف على الأقل)" minlength="6" required><button class="go" value="in">دخول</button><button class="wide" value="up">حساب جديد</button><button class="wide" type="button" id="rs">نسيت الباسورد</button></form><p class="bad" id="er" role="alert"></p></section><div id="view"></div><button id="out" hidden>تسجيل الخروج</button><footer dir="ltr" lang="en" style="text-align:center;padding:18px 0;color:var(--mut)">Made by Mohamed Ramadan</footer></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// حط هنا بيانات مشروعك من Firebase
+const FB={apiKey:"",authDomain:"",projectId:"",appId:""};
+const $=id=>document.getElementById(id),KEY='hawesha1';
+let D={inc:[],exp:[],goals:[],bud:{'الطعام':0,'المواصلات':0,'الفواتير':0,'التسوق':0,'التعليم':0,'الصحة':0,'الترفيه':0}},tab=0,edit=null;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved && typeof saved==='object'){
+    D={...D,...saved};
+    D.inc=Array.isArray(D.inc)?D.inc:[];
+    D.exp=Array.isArray(D.exp)?D.exp:[];
+    D.goals=Array.isArray(D.goals)?D.goals:[];
+    D.bud=D.bud&&typeof D.bud==='object'?D.bud:{};
+  }
+}catch(e){}
+const today=new Date(),iso=today.toLocaleDateString('en-CA');
+$('month').value=iso.slice(0,7);
+const ICON={'الطعام':'🍴','المواصلات':'🚗','الفواتير':'🧾','التسوق':'🛒','التعليم':'🎓','الصحة':'❤️','الترفيه':'🎮'},ic=k=>ICON[k]||'📌';
+const COL=['#f59e0b','#60a5fa','#10b981','#8b5cf6','#fb7185','#14b8a6','#94a3b8'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=n=>n.toLocaleString('en',{maximumFractionDigits:2})+' ج.م';
+const sum=a=>a.reduce((s,x)=>s+x.a,0),uid=()=>Date.now()+Math.random().toString(36).slice(2,6);
+const inc=m=>{const own=D.inc.filter(x=>x.m==m),names=new Set(own.filter(x=>x.t!='day').map(x=>x.n)),last={};
+D.inc.filter(x=>x.t!='day'&&x.m<m).sort((a,b)=>a.m.localeCompare(b.m)).forEach(x=>last[x.n]=x);
+return own.concat(Object.values(last).filter(x=>!names.has(x.n)&&!(x.end&&m>=x.end)))};
+const exp=m=>D.exp.filter(x=>x.d.startsWith(m));
+const prev=m=>{let[y,n]=m.split('-').map(Number);n--;if(!n){n=12;y--}return y+'-'+String(n).padStart(2,'0')};
+const byCat=m=>exp(m).reduce((o,x)=>(o[x.c]=(o[x.c]||0)+x.a,o),{});
+const spent=m=>sum(exp(m).filter(x=>m!=iso.slice(0,7)||x.d<=iso));
+const dl={save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}};
+async function pdf(b){const m=$('month').value||iso.slice(0,7),I=sum(inc(m)),S=sum(exp(m)),el=document.createElement('div');
+el.style.cssText='position:fixed;left:-9999px;top:0;width:595px;padding:32px;background:#fff;color:#0b2e24;direction:rtl;font:14px/1.9 Tahoma,sans-serif';
+const tr=(a,v)=>`<tr><td style="border-bottom:1px solid #dbe8e2;padding:4px">${a}</td><td style="border-bottom:1px solid #dbe8e2;padding:4px">${v}</td></tr>`,tb=r=>`<table style="width:100%;border-collapse:collapse">${r}</table>`;
+el.innerHTML=`<h2>تقرير حوشها ${m}</h2>`+tb(tr('الدخل',f(I))+tr('المصروفات',f(S))+tr('المتبقي',f(I-S)))+'<h3>المصروفات حسب البند</h3>'+tb(sorted(m).map(([k,v])=>tr(esc(k),f(v))).join(''))+'<h3>العمليات</h3>'+tb(recent(m).map(x=>tr(`${x.d} - ${esc(x.n||x.c)}`,f(x.a))).join(''));
+document.body.append(el);b.disabled=true;
+try{const c=await html2canvas(el,{scale:2,backgroundColor:'#fff'}),doc=new jspdf.jsPDF('p','pt','a4'),h=c.height*595/c.width,img=c.toDataURL('image/jpeg',.92);
+for(let y=0;y<h;y+=842){if(y)doc.addPage();doc.addImage(img,'JPEG',0,-y,595,h)}
+await dl.save({filename:`hawesha-${m}.pdf`,data:doc.output('blob')})}catch(e){b.textContent='الملف ما اتحفظش، جرب تاني'}finally{el.remove();b.disabled=false}}
+const sorted=m=>Object.entries(byCat(m)).sort((a,b)=>b[1]-a[1]);
+const bar=p=>`<div class="bar"><i style="width:${Math.min(p,100)}%;${p>100?'background:var(--bad)':''}"></i></div>`;
+const del=(k,id)=>`<button data-del="${k}" data-id="${id}">حذف</button>`;
+const inp=(n,p,t='text',v='')=>`<input name="${n}" placeholder="${p}" aria-label="${p}" type="${t}" value="${esc(v)}" ${t=='number'?'min="0.01" step="any" inputmode="decimal"':''} required>`;
+const box=(h,b)=>`<section><h2>${h}</h2>${b}</section>`;
+const stats=a=>`<div class="g">${a.map((s,i)=>`<div class="stat" style="background:var(--t${i%4+1})">${s[0]}<b>${s[1]}</b></div>`).join('')}</div>`;
+const list=a=>a.map(x=>`<div class="row"><span>${ic(x.c)} ${esc(x.n||x.c)}<br><small>${esc(x.c)} ${x.d}</small></span><b>${f(x.a)}</b><span><button data-edit="${x.id}">تعديل</button> ${del('exp',x.id)}</span></div>`).join('')||'<small>لا توجد مصروفات. ضيف أول مصروف.</small>';
+const recent=m=>exp(m).sort((a,b)=>b.d.localeCompare(a.d));
+let ready=!FB.apiKey,doc=null;
+const fresh=JSON.stringify(D);
+function push(){if(doc)doc.set({j:JSON.stringify(D)}).catch(()=>alert('تعذر الحفظ، اتأكد من النت'))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}push();render()}
+
+function tips(m){const c=byCat(m),p=byCat(prev(m)),t=[],I=sum(inc(m)),S=sum(exp(m));
+for(const k in c){const L=D.bud[k];
+if(L&&c[k]>L)t.push(`تجاوزت حد «${esc(k)}» بمبلغ ${f(c[k]-L)}.`);else if(L&&c[k]>=L*.8)t.push(`قربت من حد «${esc(k)}»، فاضل ${f(L-c[k])}.`);
+if(p[k]&&c[k]>p[k]*1.2)t.push(`مصروف «${esc(k)}» زاد ${Math.round((c[k]/p[k]-1)*100)}% عن الشهر اللي فات.`)}
+if(I&&S>I)t.push(`صرفت أكتر من دخلك بمبلغ ${f(S-I)}.`);else if(I&&S>I*.9)t.push('الرصيد المتبقي قليل. أجّل المشتريات غير الضرورية.');return t}
+const views=[
+['🏠 الرئيسية',m=>{const I=sum(inc(m)),S=sum(exp(m)),p=I?Math.round(S/I*100):0,c=sorted(m);let at=0;
+const slices=c.map(([,v],i)=>`${COL[i%7]} ${at}% ${at+=v/S*100}%`).join();
+const w=[0,0,0,0];exp(m).forEach(x=>w[Math.min(3,Math.floor((+x.d.slice(8)-1)/7))]+=x.a);const mx=Math.max(...w,1);
+const days=new Date(...m.split('-').map(Number),0).getDate(),fc=m==iso.slice(0,7)?spent(m)/today.getDate()*days+S-spent(m):S;
+return `<div class="g"><button class="go" style="padding:16px" data-tab="1">➕ سجل مصروف</button><button style="padding:16px" data-tab="2">💵 سجل دخل</button></div>`+(I?'':box('ابدأ من هنا','دوس «سجل دخل» واكتب مرتبك، وبعدها سجل أول مصروف.'))+`<section class="hero"><div class="ring" style="background:conic-gradient(#4ade80 ${p}%,#ffffff33 0)"><span>${I?p+'%':'—'}</span></div><div><b>أنفقت ${f(S)} من أصل ${f(I)}</b><br><span style="color:#fde047">فاضل لك: ${f(I-S)}</span></div></section>`
++stats([['💰 دخل الشهر',f(I)],['🧾 المصروفات',f(S)],['🏦 المدخرات',f(D.goals.reduce((s,g)=>s+g.s,0))]])
++box('توزيع المصروفات',c.length?`<div class="row"><div class="donut" style="background:conic-gradient(${slices})"><span></span></div><div>${c.map(([k,v],i)=>`<span style="color:${COL[i%7]}">●</span> ${esc(k)} ${Math.round(v/S*100)}%<br>`).join('')}</div></div>`:'<small>سجل مصروفاتك والرسم هيظهر هنا.</small>')
++box('مصروفات الشهر',`<div class="cols">${w.map((v,i)=>`<div><p><i style="height:${v/mx*100}%"></i></p>أسبوع ${i+1}<br>${Math.round(v)}</div>`).join('')}</div>`)
++box('💡 توقع المصروفات',`لو كملت بنفس المعدل هتصرف حوالي ${f(fc)} الشهر ده.`)
++box('⚠️ تنبيهات',tips(m).map(x=>`<p class="bad">${x}</p>`).join('')||'<small>مفيش تنبيهات دلوقتي.</small>')
++box('آخر المصروفات',list(recent(m).slice(0,3)))}],
+['➕ إضافة مصروف',m=>{const e=D.exp.find(x=>x.id==edit)||{},keys=Object.keys(D.bud);
+return box(edit?'تعديل مصروف':'إضافة مصروف',`<form data-f="exp"><div class="wide">${inp('a','المبلغ بالجنيه المصري','number',e.a||'')}</div><div class="wide cats">${keys.map((k,i)=>`<label><input type="radio" name="c" value="${esc(k)}" ${(e.c&&keys.includes(e.c)?k==e.c:!i)?'checked':''}>${ic(k)}<br>${esc(k)}</label>`).join('')}</div>${inp('d','التاريخ','date',e.d||iso)}${inp('n','الوصف (اختياري)','text',e.n||'').replace(' required','')}<button class="go">✓ حفظ المصروف</button></form>`)+box('عمليات الشهر',list(recent(m)))}],
+['💵 الدخل',m=>{const all=inc(m),day=all.filter(x=>x.t=='day'),fix=all.filter(x=>x.t!='day');
+const row=x=>`<div class="row"><span>${esc(x.n)}<br><small>${x.d||''}</small></span><b>${f(x.a)}</b><span>${x.t=='day'?`<button data-again="${x.id}">كرر النهارده</button> `:''}${x.t!='day'&&x.m<m?`<button data-stop="${x.id}">إيقاف من الشهر ده</button>`:del('inc',x.id)}</span></div>`;
+return box('إضافة دخل',`<form data-f="inc"><select name="t" class="wide" aria-label="نوع الدخل"><option value="fix">مرتب شهري</option><option value="day">دخل يومي (دروس، شغل إضافي)</option></select>${inp('n','المصدر')}${inp('a','المبلغ','number')}<div class="wide">${inp('d','التاريخ','date',m==iso.slice(0,7)?iso:m+'-01')}</div><button class="go">إضافة الدخل</button></form>`)
++box('المرتب الشهري: '+f(sum(fix)),fix.map(row).join(''))+box('الدخل اليومي: '+f(sum(day)),day.map(row).join(''))}],
+['📊 ميزانيتي',m=>{const c=byCat(m),I=sum(inc(m));return (I?box('👍 اقتراح حسب دخلك',`احتياجات ${f(I*.5)}، رغبات ${f(I*.3)}، ادخار ${f(I*.2)} (قاعدة 50/30/20، وانت صاحب القرار).`):'')
++box('إعداد الميزانية',Object.entries(D.bud).map(([k,L])=>`<div class="row"><span>${ic(k)} ${esc(k)}<br><small>صرفت ${f(c[k]||0)}</small></span><input type="number" min="0" data-lim="${esc(k)}" value="${L||''}" placeholder="الحد" aria-label="حد ${esc(k)}"><button data-cat="${esc(k)}">حذف</button></div>${L?bar((c[k]||0)/L*100):''}`).join('')+`<form data-f="cat" style="margin-top:8px">${inp('n','بند جديد')}<button>إضافة البند</button></form>`)}],
+['📄 التقارير',m=>{const c=byCat(m),o=byCat(prev(m)),I=sum(inc(m)),S=sum(exp(m)),top=sorted(m)[0],keys=[...new Set([...Object.keys(c),...Object.keys(o)])],mx=Math.max(...Object.values(c),...Object.values(o),1);
+return (dl?'<button class="go" data-pdf="1" style="margin-bottom:12px">⬇ تصدير PDF</button>':'')+stats([['إجمالي المصروفات',f(S)],['أعلى بند صرف',top?esc(top[0]):'—'],['معدل الصرف اليومي',f(spent(m)/(m==iso.slice(0,7)?today.getDate():new Date(...m.split('-').map(Number),0).getDate()))],['معدل الادخار',I?Math.round((I-S)/I*100)+'%':'—']])
++box('مقارنة بالشهر السابق',keys.length?`<small>الأخضر: الشهر المختار، الرمادي: السابق</small><div class="cols">${keys.map(k=>`<div><p><i style="height:${(c[k]||0)/mx*100}%"></i><i class="o" style="height:${(o[k]||0)/mx*100}%"></i></p>${ic(k)}<br>${esc(k)}</div>`).join('')}</div>`:'<small>لا توجد بيانات للمقارنة.</small>')}],
+['🎯 خطة التوفير',()=>box('هدف ادخار جديد',`<form data-f="goals">${inp('n','اسم الهدف')}${inp('t','المبلغ المطلوب','number')}<div class="wide">${inp('d','الموعد','date')}</div><button class="go">إنشاء الهدف</button></form>`)
++D.goals.map(g=>{const r=Math.max(g.t-g.s,0),days=Math.max((new Date(g.d)-today)/864e5,1),p=g.t?g.s/g.t*100:0;
+return box(esc(g.n),`${bar(p)}<p>${Math.round(p)}%: وفرت ${f(g.s)} من ${f(g.t)}<br><small>${r&&g.d<iso?`الموعد فات، وفاضل ${f(r)}`:r?`محتاج ${f(Math.min(r,r/days*7))} أسبوعيًا أو ${f(Math.min(r,r/days*30))} شهريًا لحد ${g.d}`:'مبروك، حققت الهدف'}</small></p><form data-f="add" data-id="${g.id}">${inp('a','مبلغ وفرته','number')}<button>تسجيل المبلغ</button></form><div class="row">${del('goals',g.id)}</div>`)}).join('')]];
+function render(){const m=$('month').value||iso.slice(0,7);
+$('nav').innerHTML=views.map((v,i)=>`<button data-tab="${i}" class="${i==tab?'on':''}">${v[0]}</button>`).join('');
+$('view').innerHTML=views[tab][1](m)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(!ready&&(d.again||d.del||d.cat))return;
+if(d.open){try{localStorage.setItem('hawesha_seen','1')}catch(e){}$('land').hidden=true;$('app').hidden=false;scrollTo(0,0)}
+if(d.pdf)pdf(b);
+if(d.stop&&ready){D.inc.find(i=>i.id==d.stop).end=$('month').value;save()}
+if(d.tab){tab=+d.tab;edit=null;render()}
+if(d.edit){edit=d.edit;tab=1;render();scrollTo(0,0)}
+if(d.again){const x=D.inc.find(i=>i.id==d.again);D.inc.push({...x,id:uid(),d:iso,m:iso.slice(0,7)});$('month').value=iso.slice(0,7);save()}
+if(d.del||d.cat){if(!d.sure){d.sure=1;b.textContent='تأكيد الحذف';return}
+if(d.cat)delete D.bud[d.cat];else D[d.del]=D[d.del].filter(x=>x.id!=d.id);save()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(!ready)return;const F=e.target,k=F.dataset.f,v=Object.fromEntries(new FormData(F));
+for(const n of['a','t'])if(n in v&&!(k=='inc'&&n=='t'))v[n]=+v[n];
+if(k=='cat')D.bud[v.n.trim()]??=0;
+else if(k=='add')D.goals.find(g=>g.id==F.dataset.id).s+=v.a;
+else if(k=='exp'&&!v.c)return;
+else if(k=='exp'&&edit){Object.assign(D.exp.find(x=>x.id==edit),v);edit=null}
+else{v.id=uid();if(k=='inc'){v.m=v.d.slice(0,7);$('month').value=v.m}if(k=='goals')v.s=0;D[k].push(v)}
+if(k=='exp')tab=0;
+save();if(k=='exp')scrollTo(0,0)});
+document.addEventListener('change',e=>{if(e.target.id=='month')render();else if(ready&&e.target.dataset.lim){D.bud[e.target.dataset.lim]=+e.target.value;save()}});
+try{if(localStorage.getItem('hawesha_seen')){$('land').hidden=true;$('app').hidden=false}}catch(e){}
+function gate(){const lock=!ready;$('auth').hidden=!lock;for(const i of ['view','nav','month'])$(i).hidden=lock}
+render();
+// نسخة احتياطية قابلة للنقل بين الأجهزة والمتصفحات.
+$('backup').onclick=()=>{
+  const blob=new Blob([JSON.stringify({app:'hawesha',version:1,exportedAt:new Date().toISOString(),data:D},null,2)],{type:'application/json'});
+  const a=document.createElement('a'),url=URL.createObjectURL(blob);
+  a.href=url;a.download='hawesha-backup-'+iso+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('restore-btn').onclick=()=>$('restore-file').click();
+$('restore-file').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  try{
+    const raw=JSON.parse(await file.text()),data=raw&&raw.app==='hawesha'?raw.data:raw;
+    if(!data||!Array.isArray(data.inc)||!Array.isArray(data.exp)||!Array.isArray(data.goals)||!data.bud||typeof data.bud!=='object') throw new Error('invalid backup');
+    if(!confirm('استعادة النسخة هتستبدل البيانات الحالية على هذا الجهاز. هل تريد المتابعة؟'))return;
+    D={inc:data.inc,exp:data.exp,goals:data.goals,bud:data.bud};
+    localStorage.setItem(KEY,JSON.stringify(D));edit=null;tab=0;render();
+    alert('تم استيراد النسخة الاحتياطية بنجاح.');
+  }catch(err){alert('ملف النسخة الاحتياطية غير صالح أو تالف.');}
+  finally{e.target.value='';}
+};
+
+if(FB.apiKey){firebase.initializeApp(FB);const au=firebase.auth();let off=null;gate();
+const fail=()=>$('er').textContent='ما نفعش. راجع الإيميل والباسورد والنت.';
+$('af').onsubmit=e=>{e.preventDefault();e.stopPropagation();$('er').textContent='';au[e.submitter.value=='up'?'createUserWithEmailAndPassword':'signInWithEmailAndPassword']($('em').value,$('pw').value).catch(fail)};
+$('rs').onclick=()=>au.sendPasswordResetEmail($('em').value).then(()=>$('er').textContent='لو الإيميل مسجل هيوصلك لينك.').catch(fail);
+$('out').onclick=()=>au.signOut().then(()=>{localStorage.removeItem(KEY);location.reload()});
+au.onAuthStateChanged(u=>{if(off)off();if(!u){ready=false;doc=null;gate();return}
+const ref=firebase.firestore().collection('users').doc(u.uid);
+off=ref.onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache)return;const first=!ready;doc=ref;ready=true;$('out').hidden=false;gate();
+if(s.exists){if(s.data().j!==JSON.stringify(D)){D=JSON.parse(s.data().j);render()}}else if(first){push();render()}},fail)})}
+</script>
+</body>
+</html>
